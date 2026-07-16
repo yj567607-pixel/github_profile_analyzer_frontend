@@ -4,7 +4,7 @@ import { ApiResponse, SearchHistoryItem } from '../types';
 export const searchService = {
   async getHistory(): Promise<SearchHistoryItem[]> {
     try {
-      const response = await api.get<ApiResponse<SearchHistoryItem[]>>('/api/search/history');
+      const response = await api.get<ApiResponse<SearchHistoryItem[]>>('/search/history');
       return response.data.data || [];
     } catch {
       return [];
@@ -13,7 +13,7 @@ export const searchService = {
 
   async saveSearch(username: string, success: boolean): Promise<SearchHistoryItem | null> {
     try {
-      const response = await api.post<ApiResponse<SearchHistoryItem>>('/api/search/save', { username, success });
+      const response = await api.post<ApiResponse<SearchHistoryItem>>('/search/save', { username, success });
       return response.data.data;
     } catch {
       return null;
@@ -22,7 +22,7 @@ export const searchService = {
 
   async deleteSearch(searchId: string): Promise<void> {
     try {
-      await api.delete('/api/search/delete', { params: { searchId } });
+      await api.delete('/search/delete', { params: { searchId } });
     } catch {
       // ignore
     }
@@ -30,7 +30,7 @@ export const searchService = {
 
   async clearHistory(): Promise<void> {
     try {
-      await api.delete('/api/search/clear');
+      await api.delete('/search/clear');
     } catch {
       // ignore
     }

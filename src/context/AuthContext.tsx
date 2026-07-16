@@ -34,7 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string, rememberMe = false) => {
-    const response = await api.post('/api/auth/login', { email, password, rememberMe });
+    const response = await api.post('/auth/login', { email, password, rememberMe });
     if (response.data.success) {
       handleAuthResponse(response.data.data);
       toast.success('Welcome back!');
@@ -44,7 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signup = async (data: { email: string; username: string; password: string; firstName?: string; lastName?: string }) => {
-    const response = await api.post('/api/auth/signup', data);
+    const response = await api.post('/auth/signup', data);
     if (response.data.success) {
       handleAuthResponse(response.data.data);
       toast.success('Account created successfully!');
