@@ -27,6 +27,8 @@ function SearchPage() {
       toast.error('Please enter a username');
       return;
     }
+    searchService.saveSearch(username, true).catch(() => {});
+    queryClient.invalidateQueries({ queryKey: ['search-history'] });
     navigate(`/profile/${username}`);
   };
 
@@ -57,9 +59,9 @@ function SearchPage() {
         <h3 className="text-sm font-medium text-muted-foreground">Try these popular profiles</h3>
         <div className="flex flex-wrap gap-2">
           {['torvalds', 'google', 'octocat', 'gvanrossum', 'fabpot', 'tj'].map((name) => (
-            <button
+              <button
               key={name}
-              onClick={() => navigate(`/profile/${name}`)}
+              onClick={() => { searchService.saveSearch(name, true).catch(() => {}); queryClient.invalidateQueries({ queryKey: ['search-history'] }); navigate(`/profile/${name}`); }}
               className="flex items-center gap-2 rounded-full border border-border/50 px-4 py-2 text-sm hover:bg-accent hover:border-primary/30 transition-all duration-200 group"
             >
               <User className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />

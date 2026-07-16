@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -26,6 +26,13 @@ function ProfilePage() {
     queryFn: () => githubService.getProfile(username!),
     enabled: !!username,
   });
+
+  useEffect(() => {
+    if (profile && username) {
+      searchService.saveSearch(username, true).catch(() => {});
+      queryClient.invalidateQueries({ queryKey: ['search-history'] });
+    }
+  }, [profile, username]);
 
   const { data: repositories = [], isLoading: reposLoading } = useQuery({
     queryKey: ['repositories', username],
