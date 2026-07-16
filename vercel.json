@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://github-profile-analyzer-backend.onrender.com/api/:path*" }
+    { "source": "/api/:path*", "destination": "https://github-profile-analyzer-kpxq.onrender.com/api/:path*" }
   ],
   "headers": [
     {
