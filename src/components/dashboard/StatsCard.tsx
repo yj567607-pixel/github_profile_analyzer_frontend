@@ -14,9 +14,10 @@ interface StatsCardProps {
   color?: string;
   gradient?: string;
   delay?: number;
+  suffix?: string;
 }
 
-function StatsCard({ title, value, icon: Icon, description, trend, className, color = 'text-blue-500', gradient = 'from-blue-500/20 to-blue-600/5', delay = 0 }: StatsCardProps) {
+function StatsCard({ title, value, icon: Icon, description, trend, className, color = 'text-blue-500', gradient = 'from-blue-500/20 to-blue-600/5', delay = 0, suffix }: StatsCardProps) {
   const counterRef = useRef<HTMLSpanElement>(null);
   const isInView = useInView(counterRef, { once: true });
 
@@ -63,6 +64,7 @@ function StatsCard({ title, value, icon: Icon, description, trend, className, co
           <span ref={counterRef} className="text-3xl font-bold tracking-tight">
             0
           </span>
+          {suffix && <span className="text-3xl font-bold tracking-tight">{suffix}</span>}
           {description && <p className="text-xs text-muted-foreground">{description}</p>}
           {trend && (
             <div className={cn('text-xs font-semibold flex items-center gap-1', trend.isPositive ? 'text-emerald-500' : 'text-red-500')}>

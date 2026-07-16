@@ -46,14 +46,15 @@ function ProfilePage() {
   });
 
   const toggleFavoriteMutation = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       if (isFavorited) {
-        return favoritesService.removeFavorite(username!);
+        await favoritesService.removeFavorite(username!);
+      } else {
+        await favoritesService.addFavorite({
+          githubUsername: profile!.login,
+          githubAvatarUrl: profile!.avatar_url,
+        });
       }
-      return favoritesService.addFavorite({
-        githubUsername: profile!.login,
-        githubAvatarUrl: profile!.avatar_url,
-      });
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['favorite-check', username] }),
   });
